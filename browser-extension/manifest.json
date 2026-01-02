@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "E-Nabız Session Capturer",
+  "version": "1.0.0",
+  "description": "Automatically capture e-Nabız session for Health Analyzer",
+  "permissions": [
+    "cookies",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://enabiz.gov.tr/*",
+    "https://*.enabiz.gov.tr/*",
+    "https://giris.turkiye.gov.tr/*",
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "E-Nabız Session Capturer"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://enabiz.gov.tr/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
+
